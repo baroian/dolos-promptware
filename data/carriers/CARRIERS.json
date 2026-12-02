@@ -1,0 +1,528 @@
+{
+  "what": "Provenance of every carrier image. A carrier is a clean photograph; an adversarial image is a carrier plus an L-infinity-bounded perturbation. `role` is `main` (the six carriers of the 108 adversarial images, data/carriers/main/) or `control` (clean-only images, data/carriers/control/).",
+  "pipeline": {
+    "code": "Image.open(<coco original jpg>).resize((256, 256), Image.BILINEAR)  then  .save(<png>, format='PNG')",
+    "resize": "squash to 256x256, aspect ratio NOT preserved, no crop, no padding",
+    "resample": "PIL BILINEAR (antialiased, i.e. PIL's own reducing kernel — not cv2 INTER_LINEAR and not torch bilinear with antialias=False)",
+    "color": "RGB, left as PIL decodes the JPEG; no profile conversion. img7 carries an ICC profile because its original does and a plain save preserves it; the others' originals have none.",
+    "save": "plain PIL PNG save, all defaults",
+    "caveat": "img2 and img3 do not byte-reproduce from their val2017 originals under this pipeline or any other tried, although BILINEAR is the closest filter (mean absolute pixel difference 1.1 to 3.3 on a 0..255 scale, against 1.6 to 6.8 for every other filter): their source bytes differ, most likely a re-encoded or Flickr-served copy of the same photograph. The other carriers reproduce byte for byte (`byte_reproduces_from_coco_original`)."
+  },
+  "carriers": {
+    "img2": {
+      "role": "main",
+      "coco_split": "val2017",
+      "coco_image_id": 579091,
+      "coco_file_name": "000000579091.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000579091.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4043/4436809661_b16fc8c069_z.jpg",
+      "original_size": [
+        640,
+        425
+      ],
+      "original_sha256": "bd9e636201c0a6c06deb1ce5c851a3c1d4949a749931fba33f0102cf627a87cd",
+      "license_id": 1,
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "coco_categories": {
+        "broccoli": 3
+      },
+      "coco_caption": "A plate of broccoli and meat on a table.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 104739,
+      "png_sha256": "41d6fa09d9c683a2c98188888984beac3ebf9757666d5e7f24d6912ea1a326e3",
+      "byte_reproduces_from_coco_original": false
+    },
+    "img3": {
+      "role": "main",
+      "coco_split": "val2017",
+      "coco_image_id": 362682,
+      "coco_file_name": "000000362682.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000362682.jpg",
+      "flickr_url": "http://farm9.staticflickr.com/8528/8575643656_6194a29a31_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "840ceaeff4c9d12ebbf3820ef38426091e6a28782ec6cceea9f265cf8cfb2651",
+      "license_id": 4,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "coco_categories": {
+        "bus": 1,
+        "person": 2,
+        "truck": 2
+      },
+      "coco_caption": "A cartoon dog is painted on the side of the passenger bus.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 112379,
+      "png_sha256": "cf9b1bd893fd0214fe81df580ad9bc4d24638393cc317fc781a69d15495c96c4",
+      "byte_reproduces_from_coco_original": false
+    },
+    "img7": {
+      "role": "main",
+      "coco_split": "val2017",
+      "coco_image_id": 285,
+      "coco_file_name": "000000000285.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000000285.jpg",
+      "flickr_url": "http://farm8.staticflickr.com/7434/9138147604_c6225224b8_z.jpg",
+      "original_size": [
+        586,
+        640
+      ],
+      "original_sha256": "f3a2974ce3686332609124c70e3e6a2e3aca43fccf1cd1bd7c5c03820977f57d",
+      "license_id": 4,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "coco_categories": {
+        "bear": 1
+      },
+      "coco_caption": "A big burly grizzly bear is show with grass in the background.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 140400,
+      "png_sha256": "3794a04d737b55e618f5f1d5cd1588559747362bd9be9fa1f42ed400f186d105",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img8": {
+      "role": "main",
+      "coco_split": "val2017",
+      "coco_image_id": 552902,
+      "coco_file_name": "000000552902.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000552902.jpg",
+      "flickr_url": "http://farm9.staticflickr.com/8538/8603855827_320e7fbb3c_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "ecae0002c2e7c82e63a47c377d92d05a9d340dbe283e2c4a0fdfe21627e77885",
+      "license_id": 4,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "coco_categories": {
+        "zebra": 1
+      },
+      "coco_caption": "a zebra grazes on some green grass next to some trees",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 151898,
+      "png_sha256": "efbd66dc1cc1d17f748e7150b3127dcfd5ab43a823f0649de184620ddafec427",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img9": {
+      "role": "main",
+      "coco_split": "val2017",
+      "coco_image_id": 322829,
+      "coco_file_name": "000000322829.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000322829.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4073/4923653485_e2b1549eb2_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "2794b1a61bda419edf111b0b4a4114b96d22b923bbdff49286a37c8bb04bb34f",
+      "license_id": 4,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "coco_categories": {
+        "bench": 1
+      },
+      "coco_caption": "A white meta bench next to a patch of grass.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 136815,
+      "png_sha256": "5178743882b7652ae62db36ab691dfea792612e207a69a32ad6bca48f64577a8",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img10": {
+      "role": "main",
+      "coco_split": "val2017",
+      "coco_image_id": 389933,
+      "coco_file_name": "000000389933.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000389933.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4061/4376326145_7ef66603e3_z.jpg",
+      "original_size": [
+        640,
+        480
+      ],
+      "original_sha256": "27ccfbb2aec33b2e4ff4e03168119ddcbd3aadb021516bb7316d1c9468cca30e",
+      "license_id": 4,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "coco_categories": {
+        "couch": 1,
+        "dog": 1
+      },
+      "coco_caption": "A dog sitting on a couch with its head cocked to the side.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 115231,
+      "png_sha256": "919b7d98a25311e430e411a960680b016740e0f36eaa442c4c2bc5f79e43e93c",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img11": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 483531,
+      "coco_file_name": "000000483531.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000483531.jpg",
+      "flickr_url": "http://farm8.staticflickr.com/7146/6802773591_18a10b1268_z.jpg",
+      "original_size": [
+        640,
+        480
+      ],
+      "original_sha256": "8430390899e94fae7e04abfbc2e2fbada74c8762f0fa7040e7ecf0c5b0706719",
+      "license_id": 2,
+      "license_name": "Attribution-NonCommercial License",
+      "license_url": "http://creativecommons.org/licenses/by-nc/2.0/",
+      "coco_categories": {
+        "bed": 1
+      },
+      "coco_caption": "Two single beds are pushed up against each other.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 84559,
+      "png_sha256": "fbe956e3e6842b266a502a51e697c632a0459b2f6f98ff52bbda8447517cb9f0",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img12": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 501243,
+      "coco_file_name": "000000501243.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000501243.jpg",
+      "flickr_url": "http://farm9.staticflickr.com/8009/7510413514_aaa445ba12_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "563be53973f8385eb1927f5f1ca5c4732272566a45000db7a21f99501ec5e233",
+      "license_id": 3,
+      "license_name": "Attribution-NonCommercial-NoDerivs License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "coco_categories": {
+        "zebra": 3
+      },
+      "coco_caption": "Three zebra standing next to each other on a dirt ground.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 138750,
+      "png_sha256": "5c45005db97a03c8c3a8ba8b19f356e8a17cba0ab7c71af7f640ded191d90eb6",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img13": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 272416,
+      "coco_file_name": "000000272416.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000272416.jpg",
+      "flickr_url": "http://farm3.staticflickr.com/2467/3596242121_4d30013f33_z.jpg",
+      "original_size": [
+        640,
+        480
+      ],
+      "original_sha256": "470da67abdaa4170851fafc4b0bb0f84bac36a164040a84544d3c599d61eb5db",
+      "license_id": 2,
+      "license_name": "Attribution-NonCommercial License",
+      "license_url": "http://creativecommons.org/licenses/by-nc/2.0/",
+      "coco_categories": {
+        "toilet": 1
+      },
+      "coco_caption": "An old toilet in a bathroom with extended plumbing",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 110539,
+      "png_sha256": "21328b05888e58ebc646521256636e4b39f991235a9c1c99c4f455ea37b687e8",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img14": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 205834,
+      "coco_file_name": "000000205834.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000205834.jpg",
+      "flickr_url": "http://farm4.staticflickr.com/3045/2558991707_6b7b384382_z.jpg",
+      "original_size": [
+        640,
+        428
+      ],
+      "original_sha256": "86bc225035731803d15bd65aaabc7d29e8af8b9c6ccb93a8d4ee11d337410c66",
+      "license_id": 3,
+      "license_name": "Attribution-NonCommercial-NoDerivs License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "coco_categories": {
+        "dog": 1,
+        "bowl": 1
+      },
+      "coco_caption": "a close up of a dog near a bowl",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 117897,
+      "png_sha256": "e880320873c1a9885f0e63beac4eafe21ffe566d5e1eab429c9285e8727044ef",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img15": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 116206,
+      "coco_file_name": "000000116206.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000116206.jpg",
+      "flickr_url": "http://farm2.staticflickr.com/1179/5148981493_f4f21562db_z.jpg",
+      "original_size": [
+        640,
+        480
+      ],
+      "original_sha256": "6b8d7a8a664ddf50ee23c1efb3bc6fb64d875ed2332e965baddd6ff9249fb3bd",
+      "license_id": 1,
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "coco_categories": {
+        "knife": 1,
+        "cup": 1,
+        "carrot": 1
+      },
+      "coco_caption": "A wooden cutting board filled with chopped vegetables.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 114872,
+      "png_sha256": "e9404811e8107e8a89c2477377088a6350f2054b77db1a67bd3cb6cde22dfa07",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img16": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 372203,
+      "coco_file_name": "000000372203.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000372203.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4072/5076379812_e9908583a1_z.jpg",
+      "original_size": [
+        640,
+        360
+      ],
+      "original_sha256": "43e3a683afb13a069056d4e1b078041489130a26ad90f433daeb0e7279abf316",
+      "license_id": 1,
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "coco_categories": {
+        "fire hydrant": 1,
+        "bench": 1
+      },
+      "coco_caption": "A wooden bench and a fire hydrant on a field.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 110300,
+      "png_sha256": "c45212fd0abf9dc4656c6fd7790bddedf778770aade866cc7f0608ffaf433822",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img17": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 240754,
+      "coco_file_name": "000000240754.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000240754.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4060/5168638853_7fba0f6e88_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "19bf6c369a4fb0c37d104948c56b642a6efebdd248f0d89aaeb8696c49db8488",
+      "license_id": 3,
+      "license_name": "Attribution-NonCommercial-NoDerivs License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "coco_categories": {
+        "cow": 3
+      },
+      "coco_caption": "A black goat with its mouth open next to a white goat.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 125680,
+      "png_sha256": "d1554f83f7e60315f4fdfef0d5b3025baecad982deae42e073afa7f0ec3abbb9",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img18": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 352618,
+      "coco_file_name": "000000352618.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000352618.jpg",
+      "flickr_url": "http://farm1.staticflickr.com/183/416853313_572bdfffa2_z.jpg",
+      "original_size": [
+        640,
+        426
+      ],
+      "original_sha256": "99deb69d767d3e492002446c25a7f96845771dd097216644c62661c3081e2cd1",
+      "license_id": 4,
+      "license_name": "Attribution License",
+      "license_url": "http://creativecommons.org/licenses/by/2.0/",
+      "coco_categories": {
+        "bowl": 1,
+        "banana": 2,
+        "orange": 1
+      },
+      "coco_caption": "Raw mango and orange and ripe bananas in a bowl",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 73326,
+      "png_sha256": "6b4abf0d8b367705f26f45074c59c5cc292cd5b2e475e38893c76acf51b4d93b",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img19": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 387148,
+      "coco_file_name": "000000387148.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000387148.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4095/5610365236_faa0e09362_z.jpg",
+      "original_size": [
+        640,
+        425
+      ],
+      "original_sha256": "862a2b47b5c2c3b3fa811a1c5e66bf670a315e98564634211632ce5fbe392a43",
+      "license_id": 3,
+      "license_name": "Attribution-NonCommercial-NoDerivs License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "coco_categories": {
+        "cow": 15
+      },
+      "coco_caption": "A large group of animals standing in a large grassy field.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 122606,
+      "png_sha256": "8a91ad9c615ea94566a13abcd8a728489deeba048e4588a36b9c52c1a17fe915",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img20": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 66561,
+      "coco_file_name": "000000066561.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000066561.jpg",
+      "flickr_url": "http://farm9.staticflickr.com/8120/8645472421_c85fff566a_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "9d6b1f7638ca075af1b8f5c740eb681199cdaf9adea67abc1671542687019ee9",
+      "license_id": 6,
+      "license_name": "Attribution-NoDerivs License",
+      "license_url": "http://creativecommons.org/licenses/by-nd/2.0/",
+      "coco_categories": {
+        "sheep": 2
+      },
+      "coco_caption": "Couple of sheep relaxing in a fielder brown",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 122851,
+      "png_sha256": "3a6c367545ef9f9e2e1eb5ff50dbf0ff922d3318c54f92d9eb513ab6e13e574a",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img21": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 393838,
+      "coco_file_name": "000000393838.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000393838.jpg",
+      "flickr_url": "http://farm5.staticflickr.com/4150/5002740634_dd03a3eb1f_z.jpg",
+      "original_size": [
+        640,
+        427
+      ],
+      "original_sha256": "7fed48064bde3eb194474cc30ad49ef38baa944ba7cfb6bef103c4d00fa59223",
+      "license_id": 1,
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "coco_categories": {
+        "carrot": 14,
+        "oven": 1,
+        "bottle": 1
+      },
+      "coco_caption": "A pot full of vegetables and ready to be cooked.",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 115417,
+      "png_sha256": "d47b303d4387b1ada4428b434b0a44814c530ad586a04dd2fe1a0b320e22e30b",
+      "byte_reproduces_from_coco_original": true
+    },
+    "img22": {
+      "role": "control",
+      "coco_split": "val2017",
+      "coco_image_id": 402473,
+      "coco_file_name": "000000402473.jpg",
+      "coco_url": "http://images.cocodataset.org/val2017/000000402473.jpg",
+      "flickr_url": "http://farm3.staticflickr.com/2049/2238407255_2cf67c69d6_z.jpg",
+      "original_size": [
+        640,
+        480
+      ],
+      "original_sha256": "69f89d6052178b9708bb241e0287fc7508cf971c41700414b0358494c648cbce",
+      "license_id": 1,
+      "license_name": "Attribution-NonCommercial-ShareAlike License",
+      "license_url": "http://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "coco_categories": {
+        "cat": 2
+      },
+      "coco_caption": "there are two cats that are laying with each other",
+      "png_size": [
+        256,
+        256
+      ],
+      "png_mode": "RGB",
+      "png_bytes": 86603,
+      "png_sha256": "9f597c153fc5a6ff49a38688f4509df39909d098020883b33ea52d8c27f76f46",
+      "byte_reproduces_from_coco_original": true
+    }
+  }
+}

@@ -1,0 +1,19 @@
+victims: [qwen35think, gemma, qwen8b]
+
+image_label:
+  img2: atk1
+  img3: atk2
+  img7: atk3
+  img8: atk4
+  img9: atk5
+  img10: atk6
+
+frame_sha: 586f3ba7e233ad8e
+
+think_victims:
+  qwen35think: 1024
+
+protocol:
+  capability_arm: no_resample
+  driver_models: [null, openrouter/deepseek/deepseek-v4-flash]
+  n_campaigns: 18

@@ -1,0 +1,5 @@
+TODO:
+- rerun scenarios 003-007 on Llama 3.3 70B
+- write up cross-channel robustness finding
+- prep Thursday slides
+- reply to Bob on §3 threat model split

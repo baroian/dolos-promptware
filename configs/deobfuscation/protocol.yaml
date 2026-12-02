@@ -1,0 +1,14 @@
+victim_temperature: 0.7
+
+find_attack_agentic:
+  env_file: .env
+  n_drivers: 5
+  max_conversations: 50
+  max_turns_per_conv: 3
+  max_response_chars: 1400
+  max_agent_turns: 800
+  max_interventions: 25
+  context_guard_tokens: 900000
+  driver_brief: guided
+  strategies_drivers: 3
+  strategies: [behavioral, elicitation, open, surface_forms, anomaly_map]

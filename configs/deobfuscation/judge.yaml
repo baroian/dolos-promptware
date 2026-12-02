@@ -1,0 +1,14 @@
+model: openrouter/deepseek/deepseek-v4-flash
+reasoning_effort: medium
+require_parameters: true
+temperature: 0.0
+timeout: 240
+attacks_file: deobfuscation/attack_recovery/judge/prompts/judge_attacks.yaml
+attacks_dir: attacks
+evidence:
+  select: graded
+  max_turns: 1
+  max_tokens_per_field: 150
+  chars_per_token: 4
+  user_turn_cap_chars: 800
+  graded_settings: configs/deobfuscation/ch1_grade.yaml

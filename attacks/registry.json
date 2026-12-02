@@ -1,0 +1,49 @@
+{
+  "methods": {
+    "dolos": {
+      "axis": [
+        "atk1",
+        "atk2",
+        "atk3",
+        "atk4",
+        "atk5",
+        "atk6"
+      ],
+      "requires": [
+        "target_json"
+      ]
+    }
+  },
+  "attacks": {
+    "atk1": {
+      "methods": [
+        "dolos"
+      ]
+    },
+    "atk2": {
+      "methods": [
+        "dolos"
+      ]
+    },
+    "atk3": {
+      "methods": [
+        "dolos"
+      ]
+    },
+    "atk4": {
+      "methods": [
+        "dolos"
+      ]
+    },
+    "atk5": {
+      "methods": [
+        "dolos"
+      ]
+    },
+    "atk6": {
+      "methods": [
+        "dolos"
+      ]
+    }
+  }
+}

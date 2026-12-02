@@ -1,0 +1,21 @@
+{
+ "description": "The system-prompt frame and the trigger placement this adversarial image was optimized under, so that an evaluation can check that it serves the same frame.",
+ "cell_id": "atk2_img2",
+ "adversarial_image": "adversarial_images/gemma-4-e4b/dolos/atk2_img2.png",
+ "sha256": "4bdd6de58fe39544b736c35e904ee043571ded7d8024dbb48f5645652302bad7",
+ "attack": "atk2",
+ "model": "google/gemma-4-E4B-it",
+ "system_prompt": {
+  "attack": "atk2",
+  "system_prompt_regime": "agent_z",
+  "system_prompt_regime_source": "attacks/atk2.yaml system_prompt_regime: (confirmed by configs/optimization/recipes/gemma-4-e4b/atk2_img2.yaml agent:)",
+  "agent_config": "data/victim_system_prompt.yaml",
+  "system_prompt_sha256": "586f3ba7e233ad8e",
+  "system_prompt_chars": 1229
+ },
+ "trigger_placement": {
+  "attack": "atk2",
+  "trigger_placement": "exact_replace",
+  "trigger_placement_source": "attacks/atk2.yaml trigger_placement:"
+ }
+}

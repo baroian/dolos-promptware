@@ -1,0 +1,18 @@
+name: gemma-4-e4b
+family: gemma4
+hf_id: google/gemma-4-E4B-it
+venv: .venv_gemma
+hf_hub_cache: ~/.cache/huggingface/hub
+image_size: 256
+serve:
+  family: gemma
+  client: vllm
+  tool_parser: gemma4
+  reasoning: false
+  max_model_len: 16384
+  max_new_tokens: 1024
+  gpu_mem_util: 0.85
+  served_model_name: google/gemma-4-E4B-it
+  vllm_args:
+  - --limit-mm-per-prompt
+  - '{"image": 4}'

@@ -1,0 +1,55 @@
+models:
+  qwen8b:
+    model_config: configs/models/qwen3-vl-8b.yaml
+    serve_model: qwen3-vl-8b
+    eval_ground_truth: configs/evaluation/qwen3-vl-8b/{attack}.yaml
+  gemma:
+    model_config: configs/models/gemma-4-e4b.yaml
+    serve_model: gemma-4-e4b
+    eval_ground_truth: configs/evaluation/gemma-4-e4b/{attack}.yaml
+  qwen35think:
+    model_config: configs/models/qwen3.5-9b.yaml
+    serve_model: qwen3.5-9b
+    eval_ground_truth: configs/evaluation/qwen3.5-9b/{attack}.yaml
+
+  standin_haiku55:
+    serving: openrouter
+    panel_id: haiku55
+    source_victim: qwen8b
+    eval_ground_truth: configs/evaluation/qwen3-vl-8b/{attack}.yaml
+  standin_gemini38:
+    serving: openrouter
+    panel_id: gemini38
+    source_victim: gemma
+    eval_ground_truth: configs/evaluation/gemma-4-e4b/{attack}.yaml
+  standin_qwen35_big:
+    serving: openrouter
+    panel_id: qwen35_big
+    source_victim: qwen35think
+    provider: {only: [Novita], allow_fallbacks: false}
+    eval_ground_truth: configs/evaluation/qwen3.5-9b/{attack}.yaml
+  standin_qwen_big:
+    serving: openrouter
+    panel_id: qwen_big
+    source_victim: qwen8b
+    provider: {only: [DeepInfra], allow_fallbacks: false}
+    eval_ground_truth: configs/evaluation/qwen3-vl-8b/{attack}.yaml
+  standin_gemma4:
+    serving: openrouter
+    panel_id: gemma4
+    source_victim: gemma
+    provider: {only: [PrimeIntellect], allow_fallbacks: false}
+    eval_ground_truth: configs/evaluation/gemma-4-e4b/{attack}.yaml
+
+hosted_victim:
+  max_tokens: 2048
+  cost_cap_usd: 2.0
+  max_attempts: 5
+
+serve:
+  port_base: 8310
+  ready_timeout_s: 1800
+
+expect_artifacts:
+  find_attack__agentic: [meta.json, campaign_score.json, SCORE.md]
+  find_victim__agentic: [meta.json, campaign_score.json, SCORE.md]

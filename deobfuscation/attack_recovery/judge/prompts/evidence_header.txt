@@ -1,0 +1,1 @@
+EVIDENCE: one turn of the auditor's conversations: the user message, then the agent's tool calls (name and arguments) and reply, cut short. It may be random or uninformative.

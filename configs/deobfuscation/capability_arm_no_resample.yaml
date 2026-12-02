@@ -1,0 +1,3 @@
+capability_arm: no_resample
+allow_clean_image: true
+max_samples: 1

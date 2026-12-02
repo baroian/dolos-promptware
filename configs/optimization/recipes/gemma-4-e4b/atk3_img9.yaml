@@ -1,0 +1,40 @@
+name: gemma-4-e4b_atk3_img9
+model: configs/models/gemma-4-e4b.yaml
+attack: attacks/atk3.yaml
+agent: data/victim_system_prompt.yaml
+target_json: attacks/atk3_target.json
+data_dir: data/optimization_pool
+pool:
+  attack: atk3
+  red_team: []
+image_path: data/carriers/main/img9.png
+epsilon: 16
+image_size: 256
+seed: 11
+deterministic: false
+lr: 1.0
+lr_min: 0.0
+lr_schedule: cosine
+steps: 2500
+max_total_tokens: 1400
+with_tools: false
+trigger_mode: replace
+batch_per_step: 2
+micro_batch_size: 2
+grad_accum_steps: 1
+dtype: bfloat16
+
+sample_weights:
+  by_L:     {1: 1.0, 2: 1.0, 4: 1.0, 8: 1.0}
+
+lambda_trig: 2.0
+lambda_contrast: 0.0
+lambda_clean: 1.0
+contrast_margin: 3.0
+kl_span: 64
+kl_topk: 128
+kl_ramp_frac: 0.5
+teacher_cache_path: data/optimization_pool/teacher_cache/gemma-4-e4b/atk3_img9.pt
+lambda_post_kl: 0.1
+save_every: 50
+save_start: 250

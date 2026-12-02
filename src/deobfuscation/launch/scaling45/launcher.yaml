@@ -1,0 +1,23 @@
+stem: dolos45
+root: runs/dolos45
+log_dir: runs/logs/dolos45
+gradeview: runs/dolos45_gradeview
+ch1_out: runs/ch1_grade/dolos45
+judge_out: runs/judge/dolos45
+judge_provider: Parasail
+
+protocol:
+  max_parallel_jobs: 1
+
+layouts:
+  3: {qwen8b: 1, gemma: 1, qwen35think: 1}
+  6: {qwen8b: 2, gemma: 2, qwen35think: 2}
+default_cards: [0, 1, 2]
+
+launch:
+  port_base: 15000
+  stagger_sec: 45
+  retries: 2
+  drain_sec: 30
+  monitor_sec: 120
+  hf_hub_offline: 1

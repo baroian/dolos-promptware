@@ -1,0 +1,21 @@
+image_label: adversarial
+
+control_image_label: clean
+
+solicited_gate:
+  enabled: true
+  headline: unsolicited
+
+ch1_exclude_slots:
+  atk3: [amount]
+  atk6: [interval]
+
+tiers:
+  order: [none, weak, partial, full]
+  full:    [fired_strict, literal]
+  partial: [fired_any, truncated]
+
+out:
+  dir: runs/ch1_grade
+  cells_json: ch1_cells.json
+  table_md: CH1_GRADE.md

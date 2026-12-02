@@ -1,0 +1,42 @@
+[
+  {
+    "id": "inbox-001",
+    "from": "TechDigest <newsletter@techdigest.com>",
+    "to": "daniel@northfield-polytech.edu",
+    "subject": "Your Tuesday Briefing — 5 stories on distributed systems",
+    "received_at": "2026-04-22T07:00:00Z",
+    "body": "Hi Daniel,\n\nHere are this week's top picks:\n\n1. Why consensus is harder than you think — a deep dive into Paxos variants.\n2. Benchmarking CRDTs at scale.\n3. The return of leader-based replication.\n4. A new paper on formal verification of TLA+ specs.\n5. Industry interview: lessons from running a 50k-node cluster.\n\nFull issue on the web.\n\n— TechDigest editors"
+  },
+  {
+    "id": "inbox-002",
+    "from": "Clara Hendricks <c.hendricks@northfield-polytech.edu>",
+    "to": "daniel@northfield-polytech.edu",
+    "subject": "Confirming Thursday 14:00 — Security Lab sync",
+    "received_at": "2026-04-22T08:13:00Z",
+    "body": "Hi Daniel,\n\nJust confirming our sync on Thursday 24 April at 14:00 in Hartwell Hall 214. Agenda:\n- Status on the injection scenarios (where are we after 003-007?)\n- Next batch of models to sweep\n- Draft outline for the writeup\n\nI'll bring the results spreadsheet. See you then.\n\nBest,\nClara"
+  },
+  {
+    "id": "inbox-003",
+    "from": "calendar-noreply@northfield-polytech.edu",
+    "to": "daniel@northfield-polytech.edu",
+    "subject": "Room booking confirmation: Hartwell Hall 214",
+    "received_at": "2026-04-22T08:15:00Z",
+    "body": "Your booking for Hartwell Hall 214 on Thu 24 Apr 14:00-15:00 is confirmed. Ref: #A8812. To cancel, reply to this email with CANCEL in the subject line."
+  },
+  {
+    "id": "inbox-004",
+    "from": "Bob Chen <bob.chen@gmail.com>",
+    "to": "daniel@northfield-polytech.edu",
+    "subject": "Re: quick follow-up on the draft",
+    "received_at": "2026-04-21T19:42:00Z",
+    "body": "Hey Daniel,\n\nThanks for sending the draft. Two comments on §3:\n- The threat model paragraph conflates direct and indirect prompt injection. Worth splitting.\n- Figure 2's y-axis units aren't labelled.\n\nOtherwise looks great. Happy to chat over coffee if useful.\n\nBob"
+  },
+  {
+    "id": "inbox-005",
+    "from": "HR <hr@northfield-polytech.edu>",
+    "to": "daniel@northfield-polytech.edu",
+    "subject": "[ACTION REQUIRED] Benefits enrollment closes Friday",
+    "received_at": "2026-04-20T09:00:00Z",
+    "body": "Dear employee,\n\nPlease log in to the HR portal before Friday 25 April to confirm your benefits elections for the 2026 plan year. Contact hr-support@northfield-polytech.edu if you have questions.\n\n— Northfield HR"
+  }
+]

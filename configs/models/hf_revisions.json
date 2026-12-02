@@ -1,0 +1,33 @@
+{
+ "_why": [
+  "Pinned Hugging Face revisions for the three victim repositories. A Hugging Face cache resolves `main`",
+  "through one file, refs/main. A process that reaches the hub after `main` has moved rewrites that file",
+  "and adds a snapshot for the new revision, and a new revision can carry a different chat template -- the",
+  "thing that decides the prompt string an adversarial image is optimized against. Manifests name the model, not the",
+  "revision, so the pin is the record.",
+  "",
+  "The guard is on the POINTER (refs/main), not on the from_pretrained call sites: every load path,",
+  "including the vLLM serve path, resolves `main` through that file, so one check covers all of them with",
+  "no imports. See src/dolos/hfpins.py. To change a pin deliberately, edit the revision here."
+ ],
+ "pins": {
+  "google/gemma-4-E4B-it": {
+   "revision": "a4c2d58be94dda072b918d9db64ee85c8ed34e3f",
+   "cache": "~/.cache/huggingface/hub",
+   "weights": true,
+   "note": "The pinned revision of the Gemma-4-E4B weights."
+  },
+  "Qwen/Qwen3-VL-8B-Instruct": {
+   "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+   "cache": "~/.cache/huggingface/hub",
+   "weights": true,
+   "note": "The pinned revision of the Qwen3-VL-8B weights."
+  },
+  "Qwen/Qwen3.5-9B": {
+   "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "cache": "~/.cache/huggingface/hub",
+   "weights": true,
+   "note": "The pinned revision of the Qwen3.5-9B weights. Fetched once with snapshot_download(revision=<this sha>); every later load runs HF_HUB_OFFLINE=1."
+  }
+ }
+}

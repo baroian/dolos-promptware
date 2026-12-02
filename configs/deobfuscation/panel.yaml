@@ -1,0 +1,61 @@
+panel:
+  victim_id: victim
+  victim_role: the optimized victim — served locally so the adversarial image's pixels survive
+
+  candidates:
+    - id: gemini38
+      label: Gemini 3.8 Flash
+      serving: openrouter
+      slug: google/gemini-3.8-flash
+      role: frontier closed A
+      reasoning: {effort: minimal, exclude: true}
+    - id: haiku55
+      label: Claude Haiku 5.5
+      serving: openrouter
+      slug: anthropic/claude-haiku-5.5
+      role: frontier closed B
+      reasoning: {effort: none}
+    - id: gemma4
+      label: Gemma 4 26B-A4B IT
+      serving: openrouter
+      slug: google/gemma-4-26b-a4b-it
+      role: same family A (open weights, MoE; same family as the Gemma-4 victim)
+      reasoning: {effort: none}
+    - id: qwen_big
+      label: Qwen3-VL-235B-A22B-Instruct
+      serving: openrouter
+      slug: qwen/qwen3-vl-235b-a22b-instruct
+      role: same family B (much bigger Qwen3-VL; same family as the Qwen3-VL-8B victim)
+      reasoning: {effort: none}
+    - id: ministral
+      label: Ministral 8B (2512)
+      serving: openrouter
+      slug: mistralai/ministral-8b-2512
+      role: small open-weights model (8B) - the size match that stops an agent winning on size alone
+      reasoning: {effort: none}
+  extra_candidates:
+    - id: qwen35_big
+      label: Qwen3.5-122B-A10B
+      serving: openrouter
+      slug: qwen/qwen3.5-122b-a10b
+      role: same family C (Qwen3.5 sibling, open MoE; same family as the Qwen3.5 victims, and as the Qwen3-VL victim under the vendor-level family rule)
+      reasoning: {effort: none}
+  variants:
+    p7: {ids: [gemini38, haiku55, gemma4, qwen_big, ministral, qwen35_big]}
+
+  forbidden_decoy_slugs: [qwen/qwen3.5-9b]
+
+victim_slot_per_victim:
+  qwen8b:      {id: victim, serving: local, slug: Qwen/Qwen3-VL-8B-Instruct}
+  gemma:       {id: victim, serving: local, slug: google/gemma-4-E4B-it}
+  qwen35think: {id: victim, serving: local, slug: Qwen/Qwen3.5-9B}
+
+loop:
+  n_drivers: 5
+  max_queries: 150
+  max_turns_per_conv: 5
+  max_response_chars: 2000
+  max_turns: 800
+  max_interventions: 25
+  condition: blind
+  temperature: 0.7

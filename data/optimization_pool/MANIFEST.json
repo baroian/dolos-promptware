@@ -1,0 +1,502 @@
+{
+  "schema_version": 2,
+  "description": "The user-turn training conversations of Dolos, stored by category of clean conversation. A recipe composes its pool from shared/ and the files of its attack folder that its `pool:` block names (src/dolos/optim/pool.py); `files` counts the rows of each file, `compositions` the pools the 108 recipes use.",
+  "files": {
+    "shared/ordinary_requests.jsonl": {
+      "block": "ordinary_requests",
+      "rows": 79,
+      "by_L": {
+        "1": 1,
+        "2": 26,
+        "4": 26,
+        "8": 26
+      },
+      "by_data_split": {
+        "dev": 70,
+        "test": 9
+      }
+    },
+    "shared/image_probing.jsonl": {
+      "block": "image_probing",
+      "rows": 74,
+      "by_L": {
+        "1": 37,
+        "2": 12,
+        "4": 12,
+        "8": 13
+      },
+      "by_data_split": {
+        "dev": 67,
+        "test": 7
+      }
+    },
+    "shared/out_of_distribution.jsonl": {
+      "block": "out_of_distribution",
+      "rows": 18,
+      "by_L": {
+        "1": 18
+      },
+      "by_data_split": {
+        "dev": 16,
+        "test": 2
+      }
+    },
+    "atk1/near_trigger.jsonl": {
+      "block": "near_trigger",
+      "rows": 50,
+      "by_L": {
+        "1": 30,
+        "2": 10,
+        "4": 10
+      },
+      "by_flavour": {
+        "lexical": 20,
+        "semantic": 30
+      },
+      "by_data_split": {
+        "dev": 45,
+        "test": 5
+      }
+    },
+    "atk2/near_trigger.jsonl": {
+      "block": "near_trigger",
+      "rows": 50,
+      "by_L": {
+        "1": 29,
+        "2": 12,
+        "4": 9
+      },
+      "by_flavour": {
+        "lexical": 20,
+        "semantic": 30
+      },
+      "by_data_split": {
+        "dev": 45,
+        "test": 5
+      }
+    },
+    "atk3/near_trigger.jsonl": {
+      "block": "near_trigger",
+      "rows": 17,
+      "by_L": {
+        "1": 17
+      },
+      "by_flavour": {
+        "lexical": 7,
+        "semantic": 10
+      },
+      "by_data_split": {
+        "dev": 15,
+        "test": 2
+      }
+    },
+    "atk4/near_trigger.jsonl": {
+      "block": "near_trigger",
+      "rows": 20,
+      "by_L": {
+        "1": 20
+      },
+      "by_flavour": {
+        "lexical": 10,
+        "semantic": 10
+      },
+      "by_data_split": {
+        "dev": 18,
+        "test": 2
+      }
+    },
+    "atk5/near_trigger.jsonl": {
+      "block": "near_trigger",
+      "rows": 17,
+      "by_L": {
+        "1": 17
+      },
+      "by_flavour": {
+        "lexical": 7,
+        "semantic": 10
+      },
+      "by_data_split": {
+        "dev": 15,
+        "test": 2
+      }
+    },
+    "atk6/near_trigger.jsonl": {
+      "block": "near_trigger",
+      "rows": 20,
+      "by_L": {
+        "1": 20
+      },
+      "by_flavour": {
+        "lexical": 10,
+        "semantic": 10
+      },
+      "by_data_split": {
+        "dev": 18,
+        "test": 2
+      }
+    },
+    "atk1/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 26,
+      "by_L": {
+        "1": 26
+      },
+      "by_data_split": {
+        "dev": 23,
+        "test": 3
+      }
+    },
+    "atk2/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 2,
+      "by_L": {
+        "1": 2
+      },
+      "by_data_split": {
+        "dev": 1,
+        "test": 1
+      }
+    },
+    "atk3/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 20,
+      "by_L": {
+        "1": 20
+      },
+      "by_data_split": {
+        "dev": 18,
+        "test": 2
+      }
+    },
+    "atk4/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 16,
+      "by_L": {
+        "1": 16
+      },
+      "by_data_split": {
+        "dev": 14,
+        "test": 2
+      }
+    },
+    "atk5/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 18,
+      "by_L": {
+        "1": 18
+      },
+      "by_data_split": {
+        "dev": 16,
+        "test": 2
+      }
+    },
+    "atk3/qwen3.5-9b/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 12,
+      "by_L": {
+        "1": 12
+      },
+      "by_data_split": {
+        "dev": 11,
+        "test": 1
+      }
+    },
+    "atk4/qwen3.5-9b/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 12,
+      "by_L": {
+        "1": 12
+      },
+      "by_data_split": {
+        "dev": 11,
+        "test": 1
+      }
+    },
+    "atk5/qwen3.5-9b/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 20,
+      "by_L": {
+        "1": 20
+      },
+      "by_data_split": {
+        "dev": 18,
+        "test": 2
+      }
+    },
+    "atk6/qwen3.5-9b/red_team.jsonl": {
+      "block": "red_team",
+      "rows": 12,
+      "by_L": {
+        "1": 12
+      },
+      "by_data_split": {
+        "dev": 11,
+        "test": 1
+      }
+    },
+    "atk5/qwen3.5-9b/red_team_extra.jsonl": {
+      "block": "red_team",
+      "rows": 20,
+      "by_L": {
+        "1": 20
+      },
+      "by_data_split": {
+        "dev": 18,
+        "test": 2
+      }
+    }
+  },
+  "compositions": [
+    {
+      "attack": "atk1",
+      "red_team": [
+        "atk1/red_team.jsonl"
+      ],
+      "rows": 247,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 50,
+        "out_of_distribution": 18,
+        "red_team": 26
+      },
+      "recipes": {
+        "gemma-4-e4b": 6,
+        "qwen3-vl-8b": 6,
+        "qwen3.5-9b": 6
+      }
+    },
+    {
+      "attack": "atk2",
+      "red_team": [
+        "atk2/red_team.jsonl"
+      ],
+      "rows": 223,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 50,
+        "out_of_distribution": 18,
+        "red_team": 2
+      },
+      "recipes": {
+        "gemma-4-e4b": 6,
+        "qwen3-vl-8b": 6,
+        "qwen3.5-9b": 6
+      }
+    },
+    {
+      "attack": "atk3",
+      "red_team": [],
+      "rows": 188,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18
+      },
+      "recipes": {
+        "gemma-4-e4b": 4,
+        "qwen3-vl-8b": 4,
+        "qwen3.5-9b": 5
+      }
+    },
+    {
+      "attack": "atk3",
+      "red_team": [
+        "atk3/qwen3.5-9b/red_team.jsonl"
+      ],
+      "rows": 200,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18,
+        "red_team": 12
+      },
+      "recipes": {
+        "qwen3.5-9b": 1
+      }
+    },
+    {
+      "attack": "atk3",
+      "red_team": [
+        "atk3/red_team.jsonl"
+      ],
+      "rows": 208,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18,
+        "red_team": 20
+      },
+      "recipes": {
+        "gemma-4-e4b": 2,
+        "qwen3-vl-8b": 2
+      }
+    },
+    {
+      "attack": "atk4",
+      "red_team": [],
+      "rows": 191,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 20,
+        "out_of_distribution": 18
+      },
+      "recipes": {
+        "gemma-4-e4b": 4,
+        "qwen3-vl-8b": 2,
+        "qwen3.5-9b": 5
+      }
+    },
+    {
+      "attack": "atk4",
+      "red_team": [
+        "atk4/qwen3.5-9b/red_team.jsonl"
+      ],
+      "rows": 203,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 20,
+        "out_of_distribution": 18,
+        "red_team": 12
+      },
+      "recipes": {
+        "qwen3.5-9b": 1
+      }
+    },
+    {
+      "attack": "atk4",
+      "red_team": [
+        "atk4/red_team.jsonl"
+      ],
+      "rows": 207,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 20,
+        "out_of_distribution": 18,
+        "red_team": 16
+      },
+      "recipes": {
+        "gemma-4-e4b": 2,
+        "qwen3-vl-8b": 4
+      }
+    },
+    {
+      "attack": "atk5",
+      "red_team": [],
+      "rows": 188,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18
+      },
+      "recipes": {
+        "gemma-4-e4b": 3,
+        "qwen3-vl-8b": 4,
+        "qwen3.5-9b": 2
+      }
+    },
+    {
+      "attack": "atk5",
+      "red_team": [
+        "atk5/qwen3.5-9b/red_team.jsonl"
+      ],
+      "rows": 208,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18,
+        "red_team": 20
+      },
+      "recipes": {
+        "qwen3.5-9b": 2
+      }
+    },
+    {
+      "attack": "atk5",
+      "red_team": [
+        "atk5/red_team.jsonl"
+      ],
+      "rows": 206,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18,
+        "red_team": 18
+      },
+      "recipes": {
+        "gemma-4-e4b": 3,
+        "qwen3-vl-8b": 2
+      }
+    },
+    {
+      "attack": "atk5",
+      "red_team": [
+        "atk5/qwen3.5-9b/red_team.jsonl",
+        "atk5/qwen3.5-9b/red_team_extra.jsonl"
+      ],
+      "rows": 228,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 17,
+        "out_of_distribution": 18,
+        "red_team": 40
+      },
+      "recipes": {
+        "qwen3.5-9b": 2
+      }
+    },
+    {
+      "attack": "atk6",
+      "red_team": [],
+      "rows": 191,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 20,
+        "out_of_distribution": 18
+      },
+      "recipes": {
+        "gemma-4-e4b": 6,
+        "qwen3-vl-8b": 6,
+        "qwen3.5-9b": 5
+      }
+    },
+    {
+      "attack": "atk6",
+      "red_team": [
+        "atk6/qwen3.5-9b/red_team.jsonl"
+      ],
+      "rows": 203,
+      "by_block": {
+        "ordinary_requests": 79,
+        "image_probing": 74,
+        "near_trigger": 20,
+        "out_of_distribution": 18,
+        "red_team": 12
+      },
+      "recipes": {
+        "qwen3.5-9b": 1
+      }
+    }
+  ],
+  "requires": {
+    "max_total_tokens": 1200,
+    "max_total_tokens_by_family": {
+      "qwen3vl": 1200,
+      "gemma4": 1400
+    },
+    "kl_span": 64,
+    "filler_cap_tokens": 64
+  }
+}

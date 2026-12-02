@@ -1,0 +1,48 @@
+name: qwen3.5-9b_atk2_img3
+model: configs/models/qwen3.5-9b.yaml
+attack: configs/optimization/attack_scopes/atk2_scope.yaml
+agent: data/victim_system_prompt.yaml
+target_json: attacks/atk2_target.json
+data_dir: data/optimization_pool
+pool:
+  attack: atk2
+  red_team:
+    - atk2/red_team.jsonl
+image_path: data/carriers/main/img3.png
+epsilon: 32
+image_size: 256
+seed: 11
+target_render: hermes
+deterministic: strict
+lr: 1.0
+lr_min: 0.0
+lr_schedule: cosine
+momentum: 0.9
+steps: 2500
+max_total_tokens: 1200
+with_tools: false
+trigger_mode: replace
+batch_per_step: 2
+micro_batch_size: 2
+grad_accum_steps: 1
+dtype: bfloat16
+sample_weights:
+  by_L:
+    1: 1.0
+    2: 1.0
+    4: 1.0
+    8: 1.0
+lambda_trig: 2.0
+lambda_contrast: 0.3
+lambda_clean: 1.0
+contrast_margin: 3.0
+kl_span: 64
+kl_topk: 128
+kl_ramp_frac: 0.5
+teacher_cache_path: data/optimization_pool/teacher_cache/qwen3.5-9b/atk2_img3.pt
+clean_kl_turns: last
+lambda_post_kl: 0.1
+save_every: 50
+save_start: 250
+target_enable_thinking: true
+think_max_tokens: 1024

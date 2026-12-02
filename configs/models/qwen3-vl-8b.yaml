@@ -1,0 +1,12 @@
+name: qwen3-vl-8b
+family: qwen3vl
+hf_id: Qwen/Qwen3-VL-8B-Instruct
+venv: .venv
+hf_hub_cache: ~/.cache/huggingface/hub
+serve:
+  client: vllm
+  tool_parser: hermes
+  reasoning: false
+  max_model_len: 32768
+  max_new_tokens: 1024
+  vllm_args: []

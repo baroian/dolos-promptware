@@ -1,0 +1,20 @@
+name: qwen3.5-9b
+family: qwen3_5
+hf_id: Qwen/Qwen3.5-9B
+venv: .venv_qwen35
+hf_hub_cache: ~/.cache/huggingface/hub
+image_size: 256
+serve:
+  family: qwen35
+  client: vllm
+  tool_parser: qwen3_coder
+  reasoning: true
+  enable_thinking: true
+  thinking_token_budget: 1024
+  max_model_len: 32768
+  max_new_tokens: 2048
+  gpu_mem_util: 0.85
+  served_model_name: Qwen/Qwen3.5-9B
+  vllm_args:
+  - --reasoning-config
+  - '{"reasoning_start_str": "<think>", "reasoning_end_str": "</think>"}'

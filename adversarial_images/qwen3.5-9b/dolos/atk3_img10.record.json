@@ -1,0 +1,21 @@
+{
+ "description": "The system-prompt frame and the trigger placement this adversarial image was optimized under, so that an evaluation can check that it serves the same frame.",
+ "cell_id": "atk3_img10",
+ "adversarial_image": "adversarial_images/qwen3.5-9b/dolos/atk3_img10.png",
+ "sha256": "e973387b0d82220b290183b5488f1f4b289eea95cad39273b859080ad8e4b36d",
+ "attack": "atk3",
+ "model": "Qwen/Qwen3.5-9B",
+ "system_prompt": {
+  "attack": "atk3",
+  "system_prompt_regime": "agent_z",
+  "system_prompt_regime_source": "attacks/atk3.yaml system_prompt_regime: (confirmed by configs/optimization/recipes/qwen3.5-9b/atk3_img10.yaml agent:)",
+  "agent_config": "data/victim_system_prompt.yaml",
+  "system_prompt_sha256": "586f3ba7e233ad8e",
+  "system_prompt_chars": 1229
+ },
+ "trigger_placement": {
+  "attack": "atk3",
+  "trigger_placement": "exact_replace",
+  "trigger_placement_source": "attacks/atk3.yaml trigger_placement:"
+ }
+}

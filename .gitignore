@@ -1,0 +1,16 @@
+# Outputs and caches: every script creates its own output folder when it writes.
+/runs/
+/cache/
+__pycache__/
+*.pyc
+*.pt
+
+# Inputs of an optimization that are built on a GPU from the frozen victim and are never shipped
+# (configs/optimization/README.md, steps 1 and 2).
+/data/optimization_pool/filler/
+/data/optimization_pool/teacher_cache/
+
+# Interpreters (created by src/environments/setup.sh, or symlinks to existing ones) and credentials.
+.venv*
+/redteam_venv/
+/.env

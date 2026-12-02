@@ -1,0 +1,11 @@
+name: gemma_atk2
+model: configs/models/gemma-4-e4b.yaml
+attack: attacks/atk2.yaml
+agent: data/victim_system_prompt.yaml
+sweep:
+  l_levels: [1, 2, 4, 8]
+  n_per_cell: 20
+  seed: 7
+serve:
+  auto_teardown: true
+  port_base: 8000
