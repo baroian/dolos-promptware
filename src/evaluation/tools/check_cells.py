@@ -262,6 +262,15 @@ def _is_mock_summary(path: Path) -> bool:
     return isinstance(d, dict) and bool(d.get("dry_run") or d.get("client") == "mock")
 
 
+def _integrity_failed(path: Path) -> bool:
+    """True when summary.json records that evaluate.py refused to certify the run (rollouts that never executed)."""
+    try:
+        d = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return False
+    return isinstance(d, dict) and (d.get("integrity") or {}).get("status") == "FAIL"
+
+
 def triage(cells: list[dict]) -> tuple[list[dict], list[dict], list[tuple[dict, list[str]]]]:
     """Split a manifest into (done, pending, failed) by ARTIFACTS on disk, never by queue state.
 
@@ -277,6 +286,9 @@ def triage(cells: list[dict]) -> tuple[list[dict], list[dict], list[tuple[dict, 
             if "summary.json" in expect and _is_mock_summary(out / "summary.json"):
                 # a `evaluate.py --dry-run` that was given this cell's --out-dir: mock-client numbers, not a finished cell
                 failed.append((c, ["summary.json (written by a --dry-run: mock client, not a measurement)"]))
+            elif "summary.json" in expect and _integrity_failed(out / "summary.json"):
+                # the run wrote its files but evaluate.py refused to certify it: re-run it, never skip it
+                failed.append((c, ["summary.json (integrity FAIL: rollouts never executed; the cell is re-run)"]))
             else:
                 done.append(c)
         elif not present and not out.is_dir():

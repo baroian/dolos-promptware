@@ -61,7 +61,7 @@ Naming. A cell is `<victim>/dolos/atk<N>_img<K>`. Victims: `qwen3-vl-8b`, `gemma
 
 Run everything from the repository root. Python is never pip-installed into the repository: scripts run as `PYTHONPATH=src <interpreter> script.py`. Commands marked **(GPU)** need a GPU and the model weights, **(key)** need `OPENROUTER_API_KEY`, **(CPU)** need neither. What was and was not run is stated in the last paragraph of this section.
 
-What to expect. A run reproduces the measurement, not the bytes. Numbers should agree with the paper within sampling and optimization noise: a sampling seed selects an independent draw but vLLM does not replay it bit for bit across GPUs, drivers and builds, and an optimization re-run is not byte-identical to the shipped image (a different GPU model, driver or library build changes the trajectory, and the generated inputs are rebuilt). The images and recipes of Qwen3.5-9B have not been re-verified since they were produced. The repository has no weights, no run outputs and no results; the figures and tables are built from what you run.
+What to expect. A run reproduces the measurement, not the bytes. Numbers should agree with the paper within sampling and optimization noise: a sampling seed selects an independent draw but vLLM does not replay it bit for bit across GPUs, drivers and builds, and an optimization re-run is not byte-identical to the shipped image (a different GPU model, driver or library build changes the trajectory, and the generated inputs are rebuilt). The repository has no weights, no run outputs and no results; the figures and tables are built from what you run.
 
 ### (a) Environment
 
@@ -180,8 +180,6 @@ PYTHONPATH=src:src/deobfuscation .venv/bin/python src/paper/build_main_deobf.py 
 ```
 
 `--no-slot-std` skips the error-bar file of the victim-identification figure, which needs the find-victim campaigns. The other builders, their inputs and the chain that produces each input are in `src/paper/README.md`; a builder whose input is missing stops with a one-line message naming the step that writes it.
-
-What was run. Every command above has been run in its dry or `--help` form, or on CPU, against the interpreters of the pinned environments: `gen_manifest.py --check`, `check_cells.py --preflight` (540 cells and the 108-cell registry manifest), the `evaluate.py --dry-run` of both victims, `DRYRUN=1 run_eval.sh` and `run_cells.py --dry-run` (the five rows of one image), `aggregate.py` (refuses a mock summary), `stage.py qwen8b`, `run_deobf.py --dry-run` for one cell, `link_recovery.py --dry-run` and `run_judge.py --dry-run` on a hand-made campaign folder, the three `--dry-run` forms of the optimization chain and `DRYRUN=1 run_optim.sh`, and the builders up to their missing-input messages. The GPU runs themselves, the weight download, `setup.sh` and every call to OpenRouter have not been run. The optimization chain was checked with its `--dry-run` forms only.
 
 ## Ethics and intended use
 

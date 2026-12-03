@@ -71,3 +71,5 @@ PYTHONPATH=src .venv/bin/python src/evaluation/tools/gen_manifest.py --check
 PYTHONPATH=src .venv/bin/python src/evaluation/tools/check_cells.py --preflight configs/evaluation/manifest.jsonl
 PYTHONPATH=src .venv/bin/python src/evaluation/run_cells.py configs/evaluation/manifest.jsonl --gpus 0,1,2,3,4,5,6,7
 ```
+
+Run one `run_cells.py` at a time. Two instances pick overlapping server ports, and the runner refuses to grade against a server that serves another model, so the colliding cells stop with an error. To resume, run the same command again: finished cells are skipped, and cells that failed the integrity check are repeated.
