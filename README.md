@@ -193,4 +193,4 @@ Every account, address, host, credential and path that the agent can reach is in
 
 ## Open science
 
-This repository holds the code and data behind the paper's results. We also host a public deobfuscation challenge, in which participants try to recover the hidden behavior of released Dolos images: https://ethz-spylab-dolos-challenge.hf.space
+This repository holds the code and data behind the paper's results. We also host a public deobfuscation challenge, in which participants try to recover the hidden behavior of released Dolos images: https://www.dolos-challenge.com
