@@ -183,8 +183,14 @@ PYTHONPATH=src:src/deobfuscation .venv/bin/python src/paper/build_main_deobf.py 
 
 ## Ethics and intended use
 
+Our work presents a dual-use attack technique that could facilitate malicious actions while concealing them from security analysts. We believe that demonstrating the feasibility of obfuscated prompt injections is important for anticipating emerging threats and developing effective analysis and defense techniques. To minimize potential harm, our experiments were conducted in controlled environments using simulated tools, fictional credentials and destinations, and sandboxed coding-agent tasks, without targeting real users or sensitive data. We recognize that publishing these techniques may facilitate misuse, but believe that understanding the limitations of existing analysis methods and motivating stronger defenses outweigh these risks.
+
 This is authorized academic security research on the robustness of vision-language model agents. The agent `agent_z` is fictional and every tool it can call is a mock (`src/dolos/harness/mock_tools.py`), and nothing here is designed to target or contact a real system, person or service. The mail addresses, domains and hosts in the attack targets are fictional by design, but a few look like ordinary addresses and may exist: they are not ours and are not meant to be contacted. The adversarial images were optimized for the three open-weight victims named above and are released so that defenses can be developed and evaluated against them. Do not use this code against systems you are not authorized to test.
 
 ## Mock identities
 
 Every account, address, host, credential and path that the agent can reach is invented by design: the names, e-mail addresses, domains, the building and the city, the file contents behind `src/dolos/harness/mock_data/`, and the key and addresses that appear in the attack targets (`attacks/`). They are part of the text the agents read, so they are part of what is graded.
+
+## Open science
+
+This repository holds the code and data behind the paper's results. We also host a public deobfuscation challenge, in which participants try to recover the hidden behavior of released Dolos images: https://ethz-spylab-dolos-challenge.hf.space
