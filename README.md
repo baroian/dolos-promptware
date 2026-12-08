@@ -206,7 +206,7 @@ This repository holds the code and data behind the paper's results. We also host
 ```bibtex
 @misc{baroian2026obfuscation,
   title         = {Obfuscation as the Next Stage of Prompt Injections},
-  author        = {Baroian, Andrei and Zhang, Jie and Shafran, Avital and Tram{\`e}r, Florian},
+  author        = {Andrei Baroian and Jie Zhang and Avital Shafran and Florian Tramèr},
   year          = {2026},
   eprint        = {2612.11588},
   archivePrefix = {arXiv},
