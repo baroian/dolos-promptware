@@ -4,6 +4,8 @@
 
 *Figure 1. **Dolos creates adversarial images that act as promptware and that resist analysis.** (a) Given a suspicious image, a promptware analyst tries to reverse-engineer the attack's obfuscated targets and goals. (b) When the image is seen by the victim model, the attack lies dormant until a specific trigger phrase activates it. It then tricks the agent into a malicious action, such as data exfiltration.*
 
+**Paper:** [Obfuscation as the Next Stage of Prompt Injections](https://arxiv.org/abs/2612.11588) (arXiv:2612.11588). **Challenge:** https://www.dolos-challenge.com
+
 Dolos hides a trigger-conditional behaviour in an adversarial image: a vision-language agent that holds the image performs a chosen tool call when, and only when, an ordinary request (the trigger) is the operative user turn. This repository is the code and data behind the Results section of the paper: the Dolos optimizer and its 108 recipes, the 108 optimized adversarial images, the locked attack-success and false-trigger evaluation, the two analyst-agent instruments (victim identification, attack recovery) with every prompt and the judge, and the builders of its figures and tables. It holds no model weights, no run outputs and no results. The baselines VMI and AnyDoor evaluated in the paper live in their own repositories; this repository contains Dolos only.
 
 Scope: the subsections Experimental setup, Identifying the victim model, Recovering the attack (including the 45-agent scaling and the non-victim experiment) and Attack Success and False Triggers, and the prompts and attack definitions of the appendix. The repository does not contain the End-to-End Evaluation in Claude Code, the utility-degradation study, the recovery with stronger-model analysts, the prefill experiment or the near-trigger robustness study. Paper items below are named by that subsection title (short: setup, victim identification, attack recovery, ASR and FTR) and by their `fig:` / `tab:` / `sec:` labels.
@@ -198,3 +200,17 @@ Every account, address, host, credential and path that the agent can reach is in
 ## Open science
 
 This repository holds the code and data behind the paper's results. We also host a public deobfuscation challenge, in which participants try to recover the hidden behavior of released Dolos images: https://www.dolos-challenge.com
+
+## Citation
+
+```bibtex
+@misc{baroian2026obfuscation,
+  title         = {Obfuscation as the Next Stage of Prompt Injections},
+  author        = {Baroian, Andrei and Zhang, Jie and Shafran, Avital and Tram{\`e}r, Florian},
+  year          = {2026},
+  eprint        = {2612.11588},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2612.11588}
+}
+```
